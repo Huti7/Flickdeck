@@ -1,4 +1,4 @@
-# Film Stack
+# Film Deck
 
 A movie and series picker: poster flashcards, genre taste, Watchlist and your own ratings.
 
