@@ -16,6 +16,8 @@
 <script>try{if(localStorage.getItem('fd.theme')==='light')document.documentElement.dataset.skin='light'}catch(e){}</script>
 <style>
 :root{
+  /* iOS 26+ blurs about 40px below the status bar in Home Screen apps, so content starts under that */
+  --safe-t:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),36px));
   /* Layout: a one-screen app. Marquee header, a swipeable poster stack as the hero,
      shelves grouped by genre, a bottom tab bar on phones that moves into the header on wide screens. */
   --bg:#f1eef7; --surface:#ffffff; --surface-2:#e7e1f3; --line:#cfc6e3;
@@ -47,14 +49,14 @@ h2,h3{text-wrap:balance}
 :focus-visible{outline:3px solid var(--accent-text);outline-offset:2px;border-radius:8px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skiplink{position:absolute;left:12px;top:-60px;z-index:50;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
-.skiplink:focus{top:calc(8px + env(safe-area-inset-top))}
+.skiplink:focus{top:calc(8px + var(--safe-t))}
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 svg.ic.fill{fill:currentColor;stroke:none}
 
 /* ---------- shell ---------- */
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head" "main" "nav"}
 header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+  padding:calc(10px + var(--safe-t)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
 .brand h1,.wordmark{font:400 30px/1 var(--f-display);letter-spacing:.045em;text-transform:uppercase}
 .brand h1 span,.wordmark span{color:var(--accent-text);margin-left:.22em}
 .bulbs{display:flex;gap:5px;margin-top:5px}
@@ -267,7 +269,7 @@ main{grid-area:main;min-height:0;position:relative}
 .tg .grid{padding-top:4px}
 
 /* match celebration */
-.match{position:fixed;inset:0;z-index:35;display:grid;place-items:center;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 50% 38%,rgba(255,92,122,.6),rgba(16,13,26,.97) 72%)}
+.match{position:fixed;inset:0;z-index:35;display:grid;place-items:center;overflow-y:auto;padding:calc(24px + var(--safe-t)) 24px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 50% 38%,rgba(255,92,122,.6),rgba(16,13,26,.97) 72%)}
 .match-in{display:grid;gap:16px;justify-items:center;text-align:center;max-width:420px;width:100%}
 .match h2{font:400 70px/.9 var(--f-display);font-size:clamp(50px,16vw,90px);text-transform:uppercase;color:#fff;letter-spacing:.02em;text-shadow:0 6px 30px rgba(255,92,122,.85)}
 .match h2 .mw{white-space:nowrap}
@@ -289,14 +291,14 @@ main{grid-area:main;min-height:0;position:relative}
 #wrap{position:fixed;inset:0;z-index:36;background:#07050c;display:grid;place-items:center}
 .wr-stage{position:relative;width:100%;height:100%;max-width:480px;overflow:hidden;color:#fff}
 @media (min-width:560px){.wr-stage{height:min(92%,860px);border-radius:24px}}
-.wr-bars{position:absolute;z-index:4;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px}
+.wr-bars{position:absolute;z-index:4;top:calc(10px + var(--safe-t));left:12px;right:12px;display:flex;gap:4px}
 .wr-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
 .wr-bars b{display:block;height:100%;width:0;background:#fff}
 .wr-bars i.done b{width:100%}
 .wr-bars i.on b{animation:wbar var(--dur,6s) linear forwards}
 @keyframes wbar{to{width:100%}}
-.wr-x{position:absolute;z-index:5;top:calc(22px + env(safe-area-inset-top));right:12px;background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.35);color:#fff}
-.wr-slide{position:absolute;inset:0;padding:calc(84px + env(safe-area-inset-top)) 26px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--wbg);overflow:hidden}
+.wr-x{position:absolute;z-index:5;top:calc(22px + var(--safe-t));right:12px;background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.35);color:#fff}
+.wr-slide{position:absolute;inset:0;padding:calc(84px + var(--safe-t)) 26px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--wbg);overflow:hidden}
 .wr-slide>*{position:relative;z-index:1;animation:wrin .7s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--d,0)*130ms + 80ms)}
 .wr-slide::before{content:"";position:absolute;width:140%;aspect-ratio:1;left:-20%;top:-35%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 60%);animation:wglow 7s ease-in-out infinite alternate}
 @keyframes wglow{to{transform:translate(12%,30%) scale(1.2)}}
@@ -343,7 +345,7 @@ dialog#player[open]{animation:wheelin .3s cubic-bezier(.3,1.4,.4,1)}
 
 /* compact phone header, floating action buttons */
 @media (max-width:859px){
-  header{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:2px}
+  header{padding-top:calc(6px + var(--safe-t));padding-bottom:2px}
   .brand h1{font-size:22px}
   .bulbs{margin-top:3px;gap:4px}.bulbs i{width:4px;height:4px}
   #theme{width:36px;height:36px}#theme svg{width:18px;height:18px}
@@ -389,7 +391,7 @@ button.pp:active .ph{transform:scale(.92)}
 .scard b{font:400 20px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
 .scard span{font-size:12.5px;color:var(--muted);font-weight:700}
 .backbtn svg{transform:rotate(90deg);width:16px;height:16px}
-dialog#person{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(100%,560px);max-width:100%;max-height:min(94%,820px);margin:auto auto 0;border-radius:26px 26px 0 0;box-shadow:var(--shadow);overflow-y:auto;overscroll-behavior:contain}
+dialog#person{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(100%,560px);max-width:100%;max-height:min(94%,820px,100% - var(--safe-t));margin:auto auto 0;border-radius:26px 26px 0 0;box-shadow:var(--shadow);overflow-y:auto;overscroll-behavior:contain}
 @media (min-width:700px){dialog#person{margin:auto;border-radius:26px}}
 dialog#person::backdrop{background:rgba(6,4,12,.62)}
 dialog#person[open]{animation:sheet .4s cubic-bezier(.2,.9,.25,1)}
@@ -559,7 +561,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 var(--f-display);color:#1b1530;text-transform:uppercase}
 
 /* ---------- sheet ---------- */
-dialog#sheet{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(100%,560px);max-width:100%;max-height:min(92%,780px);margin:auto auto 0;border-radius:26px 26px 0 0;box-shadow:var(--shadow);overscroll-behavior:contain;overflow-y:auto}
+dialog#sheet{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(100%,560px);max-width:100%;max-height:min(92%,780px,100% - var(--safe-t));margin:auto auto 0;border-radius:26px 26px 0 0;box-shadow:var(--shadow);overscroll-behavior:contain;overflow-y:auto}
 @media (min-width:700px){dialog#sheet{margin:auto;border-radius:26px}}
 dialog#sheet::backdrop{background:rgba(6,4,12,.62)}
 dialog#sheet[open]{animation:sheet .4s cubic-bezier(.2,.9,.25,1)}
@@ -590,7 +592,7 @@ dialog#sheet[open]{animation:sheet .4s cubic-bezier(.2,.9,.25,1)}
 /* ---------- sign-in and onboarding ---------- */
 .cover{position:fixed;inset:0;z-index:20;overflow-y:auto;display:grid;place-items:center;
   background:radial-gradient(120% 55% at 50% -12%,var(--glow),transparent 62%),var(--bg);
-  padding:calc(24px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+  padding:calc(24px + var(--safe-t)) max(20px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 #gate{z-index:21}
 .ob{width:100%;max-width:620px;display:grid;gap:16px}
 .ob .eyebrow{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
@@ -613,7 +615,7 @@ dialog#sheet[open]{animation:sheet .4s cubic-bezier(.2,.9,.25,1)}
 .person svg{color:var(--muted)}
 
 /* ---------- toast ---------- */
-#toast{position:fixed;z-index:40;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-24px);opacity:0;pointer-events:none;
+#toast{position:fixed;z-index:40;left:50%;top:calc(64px + var(--safe-t));transform:translate(-50%,-24px);opacity:0;pointer-events:none;
   background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14.5px;max-width:min(92vw,460px);box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.3,1.4,.4,1),opacity .25s}
 #toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #toast button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;min-height:36px;padding:0 12px;font-weight:800}
